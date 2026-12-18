@@ -13,6 +13,7 @@ export class ApiError extends Error {
 export async function api(path, options = {}) {
     const token = localStorage.getItem('review_token');
     const headers = new Headers(options.headers || {});
+    console.log(`${API_URL}${path}`);
 
     if (options.body && !(options.body instanceof FormData)) {
         headers.set('Content-Type', 'application/json');
