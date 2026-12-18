@@ -4,7 +4,7 @@ Full-stack FSD-04 assignment implementation.
 A full-stack application where users can submit reviews and moderators can approve or reject them.
 
 
-## Tech Stack
+## Technology
 - **Frontend:** React, Vite, Axios
 - **Backend:** Java, Spring Boot, Maven, Spring Data MongoDB
 - **Database:** MongoDB
