@@ -1,16 +1,46 @@
-# React + Vite
+# Review Moderation Platform
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Full-stack FSD-04 assignment implementation.
+A full-stack application where users can submit reviews and moderators can approve or reject them.
 
-Currently, two official plugins are available:
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Tech Stack
+- **Frontend:** React, Vite, Axios
+- **Backend:** Java, Spring Boot, Maven, Spring Data MongoDB
+- **Database:** MongoDB
+- **Authentication:** JWT, Spring Security
+- **IDE:** Visual Studio Code
 
-## React Compiler
+## Roles
+- USER: register, log in, submit one review per item, view own reviews and status.
+- MODERATOR: log in, view all reviews, approve or reject pending reviews.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+Public registration always creates USER accounts. A moderator account is provisioned at backend startup only when MODERATOR_EMAIL and MODERATOR_PASSWORD environment variables are set.
 
-## Expanding the ESLint configuration
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## API Endpoints
+
+| Method | Endpoint | Description |
+|---|---|---|
+| POST | `/api/auth/register` | Register a user |
+| POST | `/api/auth/login` | User login |
+| POST | `/api/reviews` | Submit a review |
+| GET | `/api/reviews/mine` | Get my reviews |
+| GET | `/api/moderator/reviews` | View reviews for moderation |
+| PATCH | `/api/moderator/reviews/{id}/approve` | Approve a review |
+| PATCH | `/api/moderator/reviews/{id}/reject` | Reject a review |
+| GET | `/` | Health check |
+
+## Live Demo
+
+- **Frontend:** https://review-moderation-platform-frontend-mu.vercel.app
+- **Backend:** https://review-moderation-platform.onrender.com
+- **API Documentation:** https://review-moderation-platform.onrender.com/swagger-ui/index.html
+
+## Features
+- User registration and login
+- JWT-based authentication
+- Review submission and management
+- Moderator approval and rejection
+- Duplicate review prevention
+
